@@ -60,7 +60,7 @@ MMLU, WMT14 Fr→En).
 
 ---
 
-## Hardware and runtime
+## Hardware requirements
 
 Experiments were run on a node with 4× NVIDIA H100 NVL (94 GB each)
 , with one GPU per (model, dataset) job and jobs
@@ -98,7 +98,7 @@ For the thesis configuration, run with:
 
 #### 1. Prepare data and models (one-time)
 
-
+```
 python run.py prepare-data
 python run.py prepare-model
 
@@ -109,48 +109,49 @@ require a HuggingFace token with LLaMA / Gemma access:
 ```
 
 huggingface-cli login
-
+```
 
 #### 2. Generate features and labels
 # Single (model, dataset) example:
 
+```bash
 export USE_RECALL = 0     ###alternatives - 1/true
 export THRESHOLD = 0.3    ###alternatives - [0,1]
 python run.py generate-ds -m {model_name} -d {dataset_name}
-
+```
 #### 3. Train the supervised regressor
 
-
+```bash
 export HEAD_TYPE=lgbm     ### alternatives - rf/autogluon 
 LGBM_CV=cv                ### alertnative - None
 
 python run.py train-supervised -m {model_name} -d {dataset_name}
 
-
+```
 
 #### 4. Evaluate (AUROC + calibration + CQR + selective-RAG sweep)
 
-
+```bash
 python run.py eval-supervised -m {model_name} -d {dataset_name}
 
-
+```
 #### 5. Selective RAG (TriviaQA only)
-
+```bash
 python test_retriever.py --dataset triviaqa --rebuild
 
 python run_selective_rag.py --model llama_3_8b --head "answerm last-token mid layer"  ###alternative - {any_head_name}
   
 python rag_uncertainty_shift.py --model llama_3_8b
-
+```
 
 
 #### 7. Generate the thesis plots
 
-
+```bash
 python plots/generate_thesis_plots.py --base_dir $UQ_OUTDIR
 python plots/fix_thesis_plots.py      --base_dir $UQ_OUTDIR
 python plots/generate_missing_thesis_plots.py --base_dir $UQ_OUTDIR
-
+```
 
 
 
