@@ -1,0 +1,61 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Archives / temporary folders
+.archive/
+tmp/
+temp/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets / environment files
+.env
+*.env
+.env.*
+*.key
+*.pem
+*.token
+
+# Large data and cache folders
+data/
+data_cache/
+retriever_index/
+retriever_corpus_cache/
+hf_cache/
+.cache/
+models/
+checkpoints/
+
+# Experiment outputs
+UQ_OUTDIR/
+runs/
+outputs/
+output/
+wandb/
+logs/
+*.log
+
+# Generated figures / plots
+figs/
+figures_generated/
+plots/
+
+# Large generated files
+*.arrow
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+
+# OS files
+.DS_Store
