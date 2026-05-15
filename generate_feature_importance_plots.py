@@ -1,11 +1,11 @@
 """
-generate_feature_importance_plots_v3.py
+generate_feature_importance_plots.py
 
 
 
 Usage:
   
-  python3 generate_feature_importance_plots_v3.py --base_dir /data/ramit/uq/runs --out_dir  /data/ramit/uq/thesis_plots_v3
+  python3 generate_feature_importance_plots.py --base_dir /data/ramit/uq/runs --out_dir  /data/ramit/uq/thesis_plots_v
 """
 import argparse, glob, json, os
 import matplotlib
