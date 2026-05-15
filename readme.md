@@ -145,7 +145,7 @@ python rag_uncertainty_shift.py --model llama_3_8b
 ```
 
 
-#### 7. Generate the thesis plots
+#### 7. Generate the plots
 
 ```bash
 python plots/generate_thesis_plots.py --base_dir $UQ_OUTDIR
@@ -158,6 +158,6 @@ python plots/generate_missing_thesis_plots.py --base_dir $UQ_OUTDIR
 ## Acknowledgements
 
 This repository extends the open-source code released with
-[Liu et al. (2024)](https://github.com/<liu-repo-link-if-public>);
+[Liu et al. (2024)](https://github.com/LoveCatc/supervised-llm-uncertainty-estimation);
 many module names and the overall pipeline organisation are kept
 compatible with that work for easy comparison.
