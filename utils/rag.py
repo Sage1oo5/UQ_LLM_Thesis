@@ -1,12 +1,6 @@
 """
 utils/rag.py — Dense retriever + corpus builders for all datasets.
 
-CORPUS STRATEGY PER DATASET:
-    TriviaQA: Wikipedia articles (real-world, no answer leakage)
-    CoQA:     Story passages from the dataset (these ARE the evidence — not cheating,
-              CoQA questions are specifically about these stories)
-    MMLU:     Wikipedia articles filtered by subject (real-world)
-    WMT:      Bilingual parallel corpus (standard for translation)
 
 USAGE:
     # Build Wikipedia corpus for TriviaQA :
