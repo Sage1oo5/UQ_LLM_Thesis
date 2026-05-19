@@ -3,7 +3,7 @@ This repository contains the code for the Master's thesis
 
 The work extends the supervised uncertainty estimation framework of
 Liu et al. (2024) [arXiv:2404.15993](https://arxiv.org/abs/2404.15993)
-in four ways: (i) we replace the fixed-configuration random forest
+in five ways: (i) we replace the fixed-configuration random forest
 readout with a per-head cross-validated LightGBM regressor, (ii) we
 construct conformal prediction intervals over the regressor output
 via Conformalised Quantile Regression with MAPIE, (iii) We analyse 
