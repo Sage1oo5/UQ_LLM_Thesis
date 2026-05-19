@@ -7,7 +7,7 @@ in four ways: (i) we replace the fixed-configuration random forest
 readout with a per-head cross-validated LightGBM regressor, (ii) we
 construct conformal prediction intervals over the regressor output
 via Conformalised Quantile Regression with MAPIE, (iii) We analyse 
-the threshold with a threshold sweep and (iv)Analyse the gain based 
+the threshold with a threshold sweep (iv)Analyse the gain based 
 feature importance, to check which features actually dominate which 
 data, model combination (v) we use the calibrated probability to route 
 uncertain TriviaQA queries to aSentence-Transformer dense-retrieval 
@@ -84,17 +84,18 @@ any `run.py` subcommand.
 | `HEAD_TYPE`                | `rf`             | Regressor type: `lgbm`, `rf`, `autogluon`. |
 | `LGBM_CV`                  | `none`           | If `cv`, enables 80-iter randomised CV for LightGBM (60 iters on MMLU). |
 | `RF_CV`                    | `none`           | If `cv`, enables 60-iter randomised CV for the RF baseline.(although is not necessary)  |
-| `THRESHOLD`                | `0.3`            | Binarisation threshold.                 |
+| `THRESHOLD`                | `0.3`            | Binarisation threshold.                                      |
 | `USE_RECALL`               | `0`              | If `1`, use token-recall labels instead of ROUGE-1 (TriviaQA/CoQA only). |
 | `TOKENIZERS_PARALLELISM`   | (set in code)    | Set to `true` automatically.                                 |
+| `export CUDA_VISIBLE_DEVICES`| (All)         | Set to preferred GPU number                                   |
 
-For the thesis configuration, run with:
 
 
 ## Running the experiments
 
 
 ### Recommended order
+Note:- Before running the experiment, setup the environment using environment.yaml 
 
 #### 1. Prepare data and models (one-time)
 
@@ -112,18 +113,19 @@ huggingface-cli login
 ```
 
 #### 2. Generate features and labels
-# Single (model, dataset) example:
+# Single dataset--model example:
 
 ```bash
 export USE_RECALL = 0     ###alternatives - 1/true
 export THRESHOLD = 0.3    ###alternatives - [0,1]
+export HEAD_TYPE=lgbm     ### alternatives - rf/autogluon 
+LGBM_CV=cv                ### alertnative - None
+
 python run.py generate-ds -m {model_name} -d {dataset_name}
 ```
 #### 3. Train the supervised regressor
 
 ```bash
-export HEAD_TYPE=lgbm     ### alternatives - rf/autogluon 
-LGBM_CV=cv                ### alertnative - None
 
 python run.py train-supervised -m {model_name} -d {dataset_name}
 
@@ -137,10 +139,12 @@ python run.py eval-supervised -m {model_name} -d {dataset_name}
 ```
 #### 5. Selective RAG (TriviaQA only)
 ```bash
-python test_retriever.py --dataset triviaqa --rebuild
+python run_selective_rag.py --model llama_3_8b --dataset triviaqa --run_generation --top_k 3 --min_score 0.0 --n_examples 15 --head "answerm last-token mid layer"  ###alternative - {any_head_name}
 
-python run_selective_rag.py --model llama_3_8b --head "answerm last-token mid layer"  ###alternative - {any_head_name}
-  
+python run_selective_rag.py --model llama_3_8b --dataset triviaqa --analyze_only --min_score 0.55 --n_examples 15
+
+python retrieval_quality_analysis.py --model llama_3_8b --dataset triviaqa
+
 python rag_uncertainty_shift.py --model llama_3_8b
 ```
 
