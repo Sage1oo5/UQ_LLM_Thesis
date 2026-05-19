@@ -95,7 +95,9 @@ any `run.py` subcommand.
 
 
 ### Recommended order
-Note:- Before running the experiment, setup the environment using environment.yaml 
+Note:- Before running the experiment, setup the environment using environment.yaml and 
+options for models include - llama_3_8b , llama_2_7b and gemma_7b
+datasets inlcude - triviaqa, coqa, wmt, and mmlu
 
 #### 1. Prepare data and models (one-time)
 
@@ -121,27 +123,27 @@ export THRESHOLD = 0.3    ###alternatives - [0,1]
 export HEAD_TYPE=lgbm     ### alternatives - rf/autogluon 
 LGBM_CV=cv                ### alertnative - None
 
-python run.py generate-ds -m {model_name} -d {dataset_name}
+python run.py generate-ds -m llama_3_8b -d triviaqa 2>&1 | tee "$UQ_OUTDIR/03_generate.log"      
 ```
 #### 3. Train the supervised regressor
 
 ```bash
 
-python run.py train-supervised -m {model_name} -d {dataset_name}
+python run.py train-supervised -m llama_3_8b -d triviaqa 2>&1 | tee "$UQ_OUTDIR/04_supervised.log"
 
 ```
 
 #### 4. Evaluate (AUROC + calibration + CQR + selective-RAG sweep)
 
 ```bash
-python run.py eval-supervised -m {model_name} -d {dataset_name}
+python run.py eval-supervised -m llama_3_8b -d triviaqa 2>&1 | tee "$UQ_OUTDIR/05_eval.log"
 
 ```
 #### 5. Selective RAG (TriviaQA only)
 ```bash
-python run_selective_rag.py --model llama_3_8b --dataset triviaqa --run_generation --top_k 3 --min_score 0.0 --n_examples 15 --head "answerm last-token mid layer"  ###alternative - {any_head_name}
+python run_selective_rag.py --model llama_3_8b --dataset triviaqa --run_generation --top_k 3 --min_score 0.0 --n_examples 15 --head "answerm last-token mid layer" 2>&1 | tee "$UQ_OUTDIR/06_rag.log"            ###alternative head - {any_head_name}
 
-python run_selective_rag.py --model llama_3_8b --dataset triviaqa --analyze_only --min_score 0.55 --n_examples 15
+python run_selective_rag.py --model llama_3_8b --dataset triviaqa --analyze_only --min_score 0.55 --n_examples 15 2>&1 | tee "$UQ_OUTDIR/07_analyse_rag.log"
 
 python retrieval_quality_analysis.py --model llama_3_8b --dataset triviaqa
 
